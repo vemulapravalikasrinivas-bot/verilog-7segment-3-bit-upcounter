@@ -1,0 +1,91 @@
+
+
+module counter_main( clk, an, cath);
+    input clk;
+    output reg [3:0] an;
+    output reg [7:0] cath;
+
+    reg [16:0]count2;
+    reg clk_seg;
+        
+    initial begin 
+        count2<=0;
+        clk_seg<=0;
+    end
+
+  always @(posedge clk) begin
+        if(count2==25000000) begin
+            count2<=0;
+            clk_new<=~clk_new;
+        end
+        else
+            count2<=count2+1;
+     end
+     
+	reg sel=0;
+	wire[2:0] count;
+	wire [7;0] ca1;
+
+	always @(posedge clk_seg) begin
+		case(sel) 
+		1'b0: begin an<=4'b0001; cath<=ca1; end
+		endcase
+	end
+	
+	upcounter c(clk,count);
+	display(count,ca1);
+endmodule
+
+
+module display( value, cath);
+
+    input [2:0] value;
+    output reg [7:0] cath;
+            always @(*) begin
+            case(value) 
+                4'd0: cath=8'b0000_0011;
+                4'd1: cath=8'b1001_1111;
+                4'd2: cath=8'b0010_0101;
+                4'd3: cath=8'b0000_1101;
+                4'd4: cath=8'b1001_1001;
+                4'd5: cath=8'b0100_1001;
+                4'd6: cath=8'b0100_0001;
+                4'd7: cath=8'b0001_1111;
+             endcase
+               
+          end
+endmodule
+
+
+
+module upcounter(
+    input clk,
+    output reg [2:0] count);
+    
+    reg [24:0] count1;
+    reg clk_new;
+    
+initial begin
+        clk_new<=0;
+        count<=0;
+        count1<=0;
+    end 
+    
+    always @(posedge clk) begin
+        if(count1==25000000) begin
+            count1<=0;
+            clk_new<=~clk_new;
+        end
+        else
+            count2<=count2+1;
+     end
+     
+     always @(posedge clk_new) begin
+        if(count1==7)) 
+            count1<=0;
+        else
+            count1<=count1+1;
+      end 
+endmodule
+
+
